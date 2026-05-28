@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Realty — Premium Properties, Exceptional Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --onyx:#0D0D0D;--ivory:#F5F0E8;--champagne:#C8A96E;--champ-light:#E2C98C;
+  --slate:#1C2B3A;--steel:#2D4A63;--pale:#F9F7F4;--mid:#8A9BAA;--white:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--pale);color:var(--onyx);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(13,13,13,0.96);backdrop-filter:blur(14px);padding:16px 6%}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--champagne),var(--champ-light));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--onyx)}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--white);letter-spacing:0.06em}
+.logo-sub{font-size:9px;color:var(--champagne);letter-spacing:0.25em;text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:13px;letter-spacing:0.06em;transition:color .3s}
+.nav-links a:hover{color:var(--champagne)}
+.nav-btn{background:transparent;border:1px solid var(--champagne);color:var(--champagne);padding:10px 26px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none;border-radius:1px}
+.nav-btn:hover{background:var(--champagne);color:var(--onyx)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=90');background-size:cover;background-position:center;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,0.9) 0%,rgba(13,13,13,0.4) 50%,rgba(13,13,13,0.15) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding:0 6% 80px;display:flex;justify-content:space-between;align-items:flex-end}
+.hero-text{max-width:640px;animation:fadeUp .9s ease both}
+.hero-badge{display:inline-block;background:rgba(200,169,110,0.15);border:1px solid rgba(200,169,110,0.4);color:var(--champagne);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;padding:7px 18px;margin-bottom:24px;border-radius:1px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,6.5vw,88px);font-weight:400;line-height:1.08;color:var(--white);letter-spacing:-0.01em}
+.hero h1 span{font-style:italic;color:var(--champagne)}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:16px;font-weight:300;line-height:1.7;max-width:460px;margin-top:20px}
+.hero-actions{display:flex;gap:14px;margin-top:36px}
+.btn-champ{background:var(--champagne);color:var(--onyx);padding:14px 34px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-champ:hover{background:var(--champ-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);padding:14px 34px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.35);cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-outline:hover{border-color:var(--champagne);color:var(--champagne)}
+.hero-numbers{display:flex;flex-direction:column;gap:20px;animation:fadeUp .9s ease .3s both}
+.hero-num{text-align:right}
+.hero-num-val{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--champagne);line-height:1}
+.hero-num-label{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* SEARCH BAR */
+.search-bar{background:var(--white);padding:0 6%;box-shadow:0 8px 40px rgba(0,0,0,0.1)}
+.search-inner{display:flex;align-items:stretch;border:1px solid #E8E2D8}
+.search-tab{padding:20px 28px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-right:1px solid #E8E2D8;color:var(--mid);transition:all .3s;white-space:nowrap}
+.search-tab.active{background:var(--champagne);color:var(--onyx);font-weight:600}
+.search-field{flex:1;padding:20px 20px;border:none;border-right:1px solid #E8E2D8;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--onyx);outline:none;background:transparent}
+.search-select{padding:20px;border:none;border-right:1px solid #E8E2D8;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--mid);background:transparent;cursor:pointer;min-width:160px;outline:none}
+.search-btn{background:var(--onyx);color:var(--white);padding:0 36px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;white-space:nowrap}
+.search-btn:hover{background:var(--champagne);color:var(--onyx)}
+
+/* SECTIONS */
+.sec{padding:100px 6%}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--champagne);margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,56px);font-weight:400;line-height:1.1;color:var(--onyx)}
+.sec-title em{font-style:italic;color:var(--steel)}
+.sec-sub{color:#6B7280;font-size:15px;font-weight:300;line-height:1.7;max-width:520px;margin-top:14px}
+.sec-header{margin-bottom:60px}
+.sec-header.center{text-align:center}.sec-header.center .sec-sub{margin:14px auto 0}
+
+/* PROPERTIES */
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prop-card{background:var(--white);overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;cursor:pointer}
+.prop-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.12)}
+.prop-img-wrap{position:relative;height:260px;overflow:hidden}
+.prop-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.prop-card:hover .prop-img{transform:scale(1.06)}
+.prop-tag{position:absolute;top:16px;left:16px;background:var(--champagne);color:var(--onyx);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 12px}
+.prop-save{position:absolute;top:16px;right:16px;width:32px;height:32px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.prop-body{padding:24px}
+.prop-price{font-family:'Playfair Display',serif;font-size:24px;font-weight:500;color:var(--onyx)}
+.prop-price span{font-size:14px;font-weight:300;color:var(--mid)}
+.prop-name{font-size:16px;font-weight:500;color:var(--onyx);margin-top:8px}
+.prop-loc{color:var(--mid);font-size:13px;margin-top:4px;display:flex;align-items:center;gap:4px}
+.prop-loc::before{content:'📍';font-size:11px}
+.prop-specs{display:flex;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid #F0EBE2}
+.prop-spec{font-size:13px;color:#374151;display:flex;align-items:center;gap:6px}
+.prop-spec-icon{font-size:14px}
+
+/* SERVICES */
+.services-bg{background:var(--slate)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.svc-card{background:#223344;padding:48px 36px;position:relative;overflow:hidden;transition:all .4s;cursor:pointer}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--champagne);transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card:hover{background:#1C2D3F}
+.svc-number{font-family:'Playfair Display',serif;font-size:80px;font-weight:400;color:rgba(200,169,110,0.08);position:absolute;top:16px;right:20px;line-height:1}
+.svc-icon{font-size:36px;margin-bottom:20px}
+.svc-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--white);margin-bottom:12px}
+.svc-desc{color:rgba(255,255,255,0.5);font-size:14px;line-height:1.7;font-weight:300;margin-bottom:24px}
+.svc-list{display:flex;flex-direction:column;gap:8px}
+.svc-item{color:rgba(255,255,255,0.65);font-size:13px;display:flex;align-items:center;gap:8px}
+.svc-item::before{content:'→';color:var(--champagne);font-size:12px}
+
+/* WHY US */
+.why-row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.why-visual{position:relative}
+.why-img-main{width:100%;height:560px;object-fit:cover}
+.why-img-inset{position:absolute;bottom:-28px;right:-28px;width:180px;height:180px;object-fit:cover;border:6px solid var(--pale)}
+.why-stamp{position:absolute;top:28px;left:-20px;background:var(--champagne);padding:20px;text-align:center;writing-mode:horizontal-tb}
+.why-stamp-num{font-family:'Playfair Display',serif;font-size:44px;font-weight:400;color:var(--onyx);line-height:1}
+.why-stamp-text{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--onyx);margin-top:4px}
+.why-points{display:flex;flex-direction:column;gap:24px;margin-top:36px}
+.why-point{display:flex;gap:18px;padding:20px;background:var(--white);border-left:3px solid var(--champagne)}
+.why-point-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.why-point h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;margin-bottom:6px}
+.why-point p{color:#6B7280;font-size:13px;line-height:1.6;font-weight:300}
+
+/* TESTIMONIALS */
+.test-sec{background:var(--ivory)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test-card{background:var(--white);padding:36px;position:relative}
+.test-stars{color:var(--champagne);font-size:14px;letter-spacing:2px;margin-bottom:16px}
+.test-body{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:#374151;line-height:1.7;margin-bottom:24px}
+.test-person{display:flex;align-items:center;gap:14px}
+.test-av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--ivory)}
+.test-nm{font-weight:600;font-size:14px}
+.test-prop{font-size:12px;color:var(--champagne);margin-top:2px}
+.test-quote-mark{position:absolute;top:24px;right:28px;font-family:'Playfair Display',serif;font-size:60px;color:rgba(200,169,110,0.15);line-height:1}
+
+/* CALCULATOR */
+.calc-sec{background:var(--slate)}
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.calc-box{background:#1C2D3F;padding:48px;border:1px solid rgba(200,169,110,0.15)}
+.calc-label{font-size:11px;color:var(--champagne);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:6px}
+.calc-input{width:100%;background:#223344;border:1px solid rgba(200,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'DM Sans',sans-serif;font-size:16px;margin-bottom:20px;outline:none;transition:border-color .3s;border-radius:1px}
+.calc-input:focus{border-color:var(--champagne)}
+.calc-result{background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.3);padding:24px;text-align:center;margin-top:8px}
+.calc-emi-num{font-family:'Playfair Display',serif;font-size:44px;font-weight:400;color:var(--champagne);line-height:1}
+.calc-emi-label{font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;margin-top:8px}
+.calc-btn{width:100%;background:var(--champagne);color:var(--onyx);padding:14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;border:none;cursor:pointer;margin-top:16px;transition:all .3s}
+.calc-btn:hover{background:var(--champ-light)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-form-box{background:var(--white);padding:52px;box-shadow:0 20px 60px rgba(0,0,0,0.06)}
+.form-grp{margin-bottom:20px}
+.form-grp label{display:block;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;font-weight:500}
+.form-grp input,.form-grp select,.form-grp textarea{width:100%;padding:13px 16px;border:1px solid #E8E2D8;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--onyx);background:var(--pale);outline:none;transition:border-color .3s}
+.form-grp input:focus,.form-grp select:focus,.form-grp textarea:focus{border-color:var(--champagne);background:var(--white)}
+.form-grp textarea{height:100px;resize:vertical}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-sub{width:100%;background:var(--onyx);color:var(--white);padding:15px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;margin-top:8px;transition:all .3s}
+.form-sub:hover{background:var(--champagne);color:var(--onyx)}
+.contact-info-col{padding-top:16px}
+.contact-info-item{display:flex;gap:18px;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid #EDE8E0}
+.ci-icon{width:50px;height:50px;background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.25);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ci-label{font-size:10px;color:var(--champagne);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:6px}
+.ci-val{font-size:15px;color:var(--onyx);font-weight:400}
+
+/* FOOTER */
+footer{background:var(--onyx);padding:70px 6% 28px}
+.ft-grid{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-brand-desc{color:rgba(255,255,255,0.45);font-size:14px;line-height:1.7;margin-top:16px;font-weight:300;max-width:280px}
+.ft-col-title{color:var(--champagne);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:20px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links li a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:14px;font-weight:300;transition:color .3s}
+.ft-links li a:hover{color:var(--champagne)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;justify-content:space-between}
+.ft-bottom p{color:rgba(255,255,255,0.3);font-size:13px}
+
+/* CHATBOT */
+#cb-btn{position:fixed;bottom:24px;right:24px;z-index:9999;width:58px;height:58px;background:linear-gradient(135deg,var(--slate),var(--steel));border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(28,43,58,0.5);transition:transform .2s;position:fixed}
+#cb-btn:hover{transform:scale(1.1)}
+#cb-notif{position:absolute;top:-4px;right:-4px;background:var(--champagne);color:var(--onyx);width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#cb-win{position:fixed;bottom:96px;right:24px;z-index:9998;width:360px;background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.18);display:flex;flex-direction:column;max-height:540px;transform:scale(0.9) translateY(16px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+#cb-win.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+#cb-head{background:linear-gradient(135deg,var(--slate),var(--steel));padding:16px 18px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
+#cb-av{width:38px;height:38px;background:rgba(200,169,110,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+#cb-head .nm{color:#fff;font-weight:600;font-size:14px}
+#cb-head .st{color:rgba(255,255,255,0.65);font-size:11px}
+#cb-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8f9fb;min-height:200px;max-height:330px}
+#cb-msgs::-webkit-scrollbar{width:4px}
+#cb-msgs::-webkit-scrollbar-thumb{background:#ddd;border-radius:4px}
+.cbm{max-width:82%;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;animation:mIn .2s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.cbm.b{background:#fff;color:#1a1a2e;border-bottom-left-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,0.06);align-self:flex-start}
+.cbm.u{background:linear-gradient(135deg,var(--slate),var(--steel));color:#fff;border-bottom-right-radius:3px;align-self:flex-end}
+.cbqrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cbqr{background:#fff;border:1.5px solid var(--steel);color:var(--steel);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.cbqr:hover{background:var(--steel);color:#fff}
+.cbwa{display:flex;align-items:center;justify-content:center;gap:7px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-top:6px}
+#cb-foot{padding:10px 12px;background:#fff;border-top:1px solid #f0f0f0;display:flex;gap:8px;border-radius:0 0 12px 12px}
+#cb-inp{flex:1;border:1.5px solid #e0e4f0;border-radius:10px;padding:9px 12px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;background:#f8f9fb;transition:border-color .2s;resize:none;max-height:80px}
+#cb-inp:focus{border-color:var(--steel);background:#fff}
+#cb-snd{width:36px;height:36px;background:linear-gradient(135deg,var(--slate),var(--steel));border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.reveal{opacity:0;transform:translateY(36px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .nav-links{display:none}.hero h1{font-size:40px}
+  .hero-content{flex-direction:column;gap:32px;align-items:flex-start}.hero-numbers{flex-direction:row}
+  .search-inner{flex-direction:column}.search-tab{width:100%}
+  .prop-grid{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}
+  .why-row{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}
+  .calc-wrap{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}.form-row2{grid-template-columns:1fr}.sec{padding:70px 4%}
+}
+</style>
+</head>
+<body>
+
+<nav id="rNav">
+  <div class="logo">
+    <div class="logo-mark">P</div>
+    <div><div class="logo-text">Prestige Realty</div><div class="logo-sub">Premium Properties</div></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Book a Site Visit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Chennai's Most Trusted Real Estate Partner</div>
+      <h1>Find Your<br><span>Perfect</span><br>Address</h1>
+      <p class="hero-sub">From luxury villas to smart investments — Prestige Realty helps you own the property of your dreams with complete guidance and transparency.</p>
+      <div class="hero-actions">
+        <a href="#properties" class="btn-champ">View Properties</a>
+        <a href="#contact" class="btn-outline">Free Consultation</a>
+      </div>
+    </div>
+    <div class="hero-numbers">
+      <div class="hero-num"><div class="hero-num-val">1,800+</div><div class="hero-num-label">Properties Sold</div></div>
+      <div class="hero-num"><div class="hero-num-val">₹500Cr+</div><div class="hero-num-label">Deals Closed</div></div>
+      <div class="hero-num"><div class="hero-num-val">15</div><div class="hero-num-label">Years of Trust</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <div class="search-inner">
+    <div class="search-tab active" onclick="this.parentNode.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Buy</div>
+    <div class="search-tab" onclick="this.parentNode.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Rent</div>
+    <div class="search-tab" onclick="this.parentNode.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Commercial</div>
+    <input class="search-field" placeholder="Search by location, project name, or property type…">
+    <select class="search-select"><option>Property Type</option><option>Apartment</option><option>Villa</option><option>Plot</option><option>Commercial</option></select>
+    <select class="search-select"><option>Budget</option><option>Under ₹50L</option><option>₹50L – ₹1Cr</option><option>₹1Cr – ₹2Cr</option><option>₹2Cr+</option></select>
+    <button class="search-btn">Search →</button>
+  </div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section class="sec" id="properties">
+  <div class="sec-header reveal">
+    <div class="sec-label">Featured Listings</div>
+    <h2 class="sec-title">Handpicked Properties<br><em>Just for You</em></h2>
+    <p class="sec-sub">Every listing is personally verified by our experts for quality, location, and value. No surprises, only excellence.</p>
+  </div>
+  <div class="prop-grid reveal">
+    <div class="prop-card">
+      <div class="prop-img-wrap">
+        <img class="prop-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Villa">
+        <div class="prop-tag">For Sale</div>
+        <div class="prop-save">♡</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹2.4 Crore <span>onwards</span></div>
+        <div class="prop-name">The Oaks — Luxury Villa</div>
+        <div class="prop-loc">ECR, Chennai</div>
+        <div class="prop-specs">
+          <div class="prop-spec"><span class="prop-spec-icon">🛏️</span>4 BHK</div>
+          <div class="prop-spec"><span class="prop-spec-icon">🛁</span>4 Baths</div>
+          <div class="prop-spec"><span class="prop-spec-icon">📐</span>3,200 sq ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img-wrap">
+        <img class="prop-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Apartment">
+        <div class="prop-tag">New Launch</div>
+        <div class="prop-save">♡</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹89 Lakhs <span>onwards</span></div>
+        <div class="prop-name">Skyline Residences</div>
+        <div class="prop-loc">OMR, Chennai</div>
+        <div class="prop-specs">
+          <div class="prop-spec"><span class="prop-spec-icon">🛏️</span>3 BHK</div>
+          <div class="prop-spec"><span class="prop-spec-icon">🛁</span>2 Baths</div>
+          <div class="prop-spec"><span class="prop-spec-icon">📐</span>1,650 sq ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img-wrap">
+        <img class="prop-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Penthouse">
+        <div class="prop-tag">Ready to Move</div>
+        <div class="prop-save">♡</div>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">₹1.8 Crore <span>onwards</span></div>
+        <div class="prop-name">Horizon Penthouse</div>
+        <div class="prop-loc">Nungambakkam, Chennai</div>
+        <div class="prop-specs">
+          <div class="prop-spec"><span class="prop-spec-icon">🛏️</span>3 BHK</div>
+          <div class="prop-spec"><span class="prop-spec-icon">🛁</span>3 Baths</div>
+          <div class="prop-spec"><span class="prop-spec-icon">📐</span>2,400 sq ft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px"><a href="#" class="btn-outline" style="color:var(--onyx);border-color:var(--onyx)">View All Properties →</a></div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services-bg" id="services">
+  <div class="sec-header center reveal">
+    <div class="sec-label" style="color:var(--champagne)">Our Services</div>
+    <h2 class="sec-title" style="color:var(--white)">Complete Real Estate<br><em>Solutions</em></h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,0.5)">From finding your dream property to signing the final documents — we're with you at every step.</p>
+  </div>
+  <div class="svc-grid reveal">
+    <div class="svc-card">
+      <div class="svc-number">01</div>
+      <div class="svc-icon">🏠</div>
+      <div class="svc-name">Residential Sales</div>
+      <p class="svc-desc">Apartments, villas, independent houses, and plotted developments across Chennai and beyond.</p>
+      <div class="svc-list">
+        <div class="svc-item">New launch projects</div>
+        <div class="svc-item">Ready to move properties</div>
+        <div class="svc-item">Resale market expertise</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-number">02</div>
+      <div class="svc-icon">🏢</div>
+      <div class="svc-name">Commercial Real Estate</div>
+      <p class="svc-desc">Office spaces, retail outlets, warehouses, and commercial plots tailored to your business needs.</p>
+      <div class="svc-list">
+        <div class="svc-item">IT parks & office spaces</div>
+        <div class="svc-item">Retail & showroom leasing</div>
+        <div class="svc-item">Industrial warehousing</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-number">03</div>
+      <div class="svc-icon">📊</div>
+      <div class="svc-name">Investment Advisory</div>
+      <p class="svc-desc">Strategic real estate investment guidance backed by 15 years of market intelligence and data.</p>
+      <div class="svc-list">
+        <div class="svc-item">ROI analysis & projections</div>
+        <div class="svc-item">NRI investment services</div>
+        <div class="svc-item">Portfolio diversification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec" id="about">
+  <div class="why-row">
+    <div class="why-visual reveal">
+      <img class="why-img-main" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Real Estate">
+      <img class="why-img-inset" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Agent">
+      <div class="why-stamp"><div class="why-stamp-num">15+</div><div class="why-stamp-text">Years Trusted</div></div>
+    </div>
+    <div class="reveal">
+      <div class="sec-header">
+        <div class="sec-label">Why Choose Us</div>
+        <h2 class="sec-title">Your Property,<br><em>Our Priority</em></h2>
+        <p class="sec-sub" style="max-width:100%">We don't just sell properties. We help you make life's most important financial decision with confidence.</p>
+      </div>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-icon">🔍</div>
+          <div><h4>Verified Property Listings</h4><p>Every property undergoes thorough legal and physical verification before being listed. Zero encumbrance, guaranteed.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">💰</div>
+          <div><h4>Home Loan Assistance</h4><p>We have tie-ups with 15+ leading banks for the best interest rates. Our team handles the entire loan process for you.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">⚖️</div>
+          <div><h4>Legal & Documentation Support</h4><p>From due diligence to registration — our legal team ensures a 100% smooth and transparent property transfer.</p></div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">🤝</div>
+          <div><h4>Post-Sale Support</h4><p>Our relationship doesn't end at sale. We assist with interior design referrals, property management, and resale advisory.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec test-sec" id="testimonials">
+  <div class="sec-header center reveal">
+    <div class="sec-label">Client Stories</div>
+    <h2 class="sec-title">1,800+ Happy<br><em>Homeowners</em></h2>
+  </div>
+  <div class="test-grid reveal">
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-body">Prestige Realty found us the perfect 3 BHK in OMR within our budget. The entire process from site visit to registration was handled professionally. Couldn't be happier!</p>
+      <div class="test-person">
+        <img class="test-av" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="">
+        <div><div class="test-nm">Karthik Sundaram</div><div class="test-prop">Purchased 3BHK, OMR</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-body">As an NRI, I was worried about investing remotely. Their team gave me complete transparency — virtual tours, legal review, and even coordinated the registration for me. Exceptional.</p>
+      <div class="test-person">
+        <img class="test-av" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="">
+        <div><div class="test-nm">Lakshmi Narayanan</div><div class="test-prop">NRI Investment, ECR Villa</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-body">The commercial space they found for our office ticked every box — parking, metro access, and well within our lease budget. They genuinely understood our business requirements.</p>
+      <div class="test-person">
+        <img class="test-av" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="">
+        <div><div class="test-nm">Vijay Muthukumar</div><div class="test-prop">Commercial Office, Guindy</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+<section class="sec calc-sec">
+  <div class="calc-wrap">
+    <div class="reveal">
+      <div class="sec-header">
+        <div class="sec-label" style="color:var(--champagne)">EMI Calculator</div>
+        <h2 class="sec-title" style="color:var(--white)">Plan Your<br><em>Investment</em></h2>
+        <p class="sec-sub" style="color:rgba(255,255,255,0.5)">Find out your monthly EMI instantly. Get pre-approved with our partner banks in 48 hours.</p>
+      </div>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px">
+        <div style="background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);padding:20px">
+          <div style="font-size:11px;color:var(--champagne);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px">Bank Partner</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:14px">15+ leading banks • Best rates guaranteed</div>
+        </div>
+        <div style="background:rgba(200,169,110,0.08);border:1px solid rgba(200,169,110,0.2);padding:20px">
+          <div style="font-size:11px;color:var(--champagne);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px">Processing Time</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:14px">Pre-approval in 48 hours</div>
+        </div>
+      </div>
+    </div>
+    <div class="calc-box reveal">
+      <div class="calc-label">Property Value (₹)</div>
+      <input class="calc-input" type="number" id="pVal" placeholder="e.g. 8000000" value="8000000">
+      <div class="calc-label">Down Payment (₹)</div>
+      <input class="calc-input" type="number" id="down" placeholder="e.g. 2000000" value="2000000">
+      <div class="calc-label">Interest Rate (%)</div>
+      <input class="calc-input" type="number" id="rate" placeholder="e.g. 8.5" value="8.5">
+      <div class="calc-label">Loan Tenure (Years)</div>
+      <input class="calc-input" type="number" id="tenure" placeholder="e.g. 20" value="20">
+      <button class="calc-btn" onclick="calcEMI()">Calculate EMI</button>
+      <div class="calc-result" id="emi-result" style="display:none">
+        <div class="calc-emi-num" id="emi-num">₹0</div>
+        <div class="calc-emi-label">ESTIMATED MONTHLY EMI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-header center reveal">
+    <div class="sec-label">Get in Touch</div>
+    <h2 class="sec-title">Start Your Property<br><em>Journey Today</em></h2>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info-col">
+      <div class="contact-info-item">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Office Address</div><div class="ci-val">12, Harrington Road, Chetpet, Chennai 600031</div></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Phone & WhatsApp</div><div class="ci-val">+91 98765 43210</div></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">🕐</div>
+        <div><div class="ci-label">Working Hours</div><div class="ci-val">Mon – Sat: 9:00 AM to 7:00 PM</div></div>
+      </div>
+      <div style="background:var(--ivory);padding:32px">
+        <div style="font-size:11px;color:var(--champagne);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px">Free Site Visit</div>
+        <p style="color:#374151;font-size:14px;line-height:1.6">Book a free site visit to any of our listed properties. Our property advisor will accompany you and answer all your questions.</p>
+        <a href="#" class="btn-champ" style="display:inline-block;margin-top:20px;font-size:11px">Schedule Site Visit →</a>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <div style="margin-bottom:32px">
+        <div style="font-size:11px;color:var(--champagne);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px">Property Enquiry</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:var(--onyx)">Tell us what you're looking for</div>
+      </div>
+      <div class="form-row2">
+        <div class="form-grp"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-grp"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="form-grp"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-row2">
+        <div class="form-grp"><label>Property Type</label><select><option>Select type</option><option>Apartment</option><option>Villa</option><option>Commercial</option><option>Plot</option></select></div>
+        <div class="form-grp"><label>Budget</label><select><option>Select budget</option><option>Under ₹50L</option><option>₹50L–₹1Cr</option><option>₹1Cr–₹2Cr</option><option>₹2Cr+</option></select></div>
+      </div>
+      <div class="form-grp"><label>Preferred Location</label><input placeholder="ECR, OMR, Anna Nagar…"></div>
+      <div class="form-grp"><label>Message (optional)</label><textarea placeholder="Any specific requirements…"></textarea></div>
+      <button class="form-sub">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="logo"><div class="logo-mark">P</div><div><div class="logo-text">Prestige Realty</div><div class="logo-sub">Premium Properties</div></div></div>
+      <p class="ft-brand-desc">Chennai's most trusted real estate partner since 2010. From first home to landmark investment, we guide you every step of the way.</p>
+    </div>
+    <div><div class="ft-col-title">Properties</div><ul class="ft-links"><li><a href="#">Apartments</a></li><li><a href="#">Villas</a></li><li><a href="#">Commercial</a></li><li><a href="#">Plots</a></li></ul></div>
+    <div><div class="ft-col-title">Services</div><ul class="ft-links"><li><a href="#">Buy Property</a></li><li><a href="#">Rent / Lease</a></li><li><a href="#">Sell Property</a></li><li><a href="#">NRI Services</a></li></ul></div>
+    <div><div class="ft-col-title">Company</div><ul class="ft-links"><li><a href="#">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Reviews</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bottom"><p>© 2025 Prestige Realty. All rights reserved.</p><p style="color:rgba(255,255,255,0.3);font-size:13px">RERA Reg. No. TN/2024/XXXX</p></div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="cb-btn" onclick="toggleCB()">
+  <span id="cb-notif">1</span>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div id="cb-win">
+  <div id="cb-head">
+    <div id="cb-av">🏠</div>
+    <div><div class="nm">Prestige Property Advisor</div><div class="st">● Online — Ask about any property</div></div>
+  </div>
+  <div id="cb-msgs"></div>
+  <div id="cb-foot">
+    <textarea id="cb-inp" rows="1" placeholder="Ask about properties, prices, locations…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();cbSend(this.value)}"></textarea>
+    <button id="cb-snd" onclick="cbSend(document.getElementById('cb-inp').value)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('rNav').classList.toggle('scrolled',scrollY>60));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// EMI Calculator
+function calcEMI(){
+  const P=parseFloat(document.getElementById('pVal').value)-parseFloat(document.getElementById('down').value);
+  const r=parseFloat(document.getElementById('rate').value)/100/12;
+  const n=parseFloat(document.getElementById('tenure').value)*12;
+  if(P<=0||isNaN(P)){return;}
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  document.getElementById('emi-num').textContent='₹'+Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('emi-result').style.display='block';
+}
+
+// CHATBOT
+let cbOpen=false, cbStage='welcome', cbName='', cbPhone='', cbType='', cbBudget='', cbLoc='';
+
+function toggleCB(){
+  cbOpen=!cbOpen;
+  document.getElementById('cb-win').classList.toggle('open',cbOpen);
+  if(cbOpen){document.getElementById('cb-notif').style.display='none';document.getElementById('cb-inp').focus();if(!document.querySelector('.cbm'))cbWelcome();}
+}
+
+function cbMsg(txt,qrs=[]){
+  const m=document.getElementById('cb-msgs');
+  const r=document.createElement('div');r.style.cssText='display:flex;flex-direction:column;align-items:flex-start';
+  const b=document.createElement('div');b.className='cbm b';b.innerHTML=txt.replace(/\n/g,'<br>');r.appendChild(b);
+  if(qrs.length){const w=document.createElement('div');w.className='cbqrs';qrs.forEach(l=>{const btn=document.createElement('button');btn.className='cbqr';btn.textContent=l;btn.onclick=()=>{w.remove();cbSend(l);};w.appendChild(btn);});r.appendChild(w);}
+  m.appendChild(r);m.scrollTop=m.scrollHeight;
+}
+function cbUser(t){const m=document.getElementById('cb-msgs');const b=document.createElement('div');b.className='cbm u';b.textContent=t;m.appendChild(b);m.scrollTop=m.scrollHeight;}
+function cbShowWA(){
+  const m=document.getElementById('cb-msgs');const btn=document.createElement('button');btn.className='cbwa';
+  const msg=encodeURIComponent(`Hi Prestige Realty! 🏠\n\nName: ${cbName}\nPhone: ${cbPhone}\nLooking for: ${cbType||'Property'}\nBudget: ${cbBudget}\nLocation: ${cbLoc}\n\nPlease help me find the right property!`);
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.518 3.66 1.42 5.18L2 22l4.91-1.4A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg> Connect on WhatsApp';
+  btn.onclick=()=>window.open(`https://wa.me/919876543210?text=${msg}`,'_blank');
+  m.appendChild(btn);m.scrollTop=m.scrollHeight;
+}
+
+function cbWelcome(){
+  cbStage='welcome';
+  cbMsg("🏠 Welcome to Prestige Realty!\n\nI'm your personal property advisor. Let me help you find exactly what you're looking for in Chennai.\n\nAre you looking to…",['🏠 Buy a Home','🔑 Rent / Lease','💼 Commercial Space','📊 Investment Property','🌍 NRI Property Services']);
+}
+
+function cbSend(text){
+  text=(text||'').trim();if(!text)return;
+  const inp=document.getElementById('cb-inp');inp.value='';inp.style.height='auto';
+  cbUser(text);const t=text.toLowerCase();
+  setTimeout(()=>{
+    if(cbStage==='welcome'){
+      if(t.includes('buy')||t.includes('home')||t.includes('flat')||t.includes('apartment')||t.includes('villa')){
+        cbType='Home Purchase';cbStage='budget';
+        cbMsg("Great! Looking to buy your dream home. 🏡\n\nWe have verified properties across all of Chennai — OMR, ECR, Anna Nagar, Adyar, Velachery, and more.\n\nWhat's your budget range?",['Under ₹50 Lakhs','₹50L – ₹1 Crore','₹1Cr – ₹2 Crore','₹2 Crore+','Not decided yet']);
+      } else if(t.includes('rent')||t.includes('lease')){
+        cbType='Rental';cbStage='budget';
+        cbMsg("Looking to rent! 🔑 We have a wide range of verified rental properties.\n\nWhat's your monthly budget?",['Under ₹15,000/mo','₹15K – ₹30K/mo','₹30K – ₹60K/mo','₹60K+/mo']);
+      } else if(t.includes('commercial')||t.includes('office')||t.includes('shop')||t.includes('warehouse')){
+        cbType='Commercial';cbStage='location';
+        cbMsg("Commercial property — excellent! 🏢\n\nWe have office spaces, retail outlets, and industrial properties across Chennai. What area are you looking at?",['Anna Salai / Guindy','OMR (IT Corridor)','Nungambakkam / T.Nagar','North Chennai','Any Location']);
+      } else if(t.includes('invest')||t.includes('nri')){
+        cbType='Investment';cbStage='budget';
+        cbMsg("Smart investment strategy! 📊\n\nChennai's real estate is growing 12-15% annually in prime zones. Our investment advisory team specialises in NRI and HNI portfolios.\n\nWhat investment ticket size are you considering?",['₹50L – ₹1Cr','₹1Cr – ₹3Cr','₹3Cr+','Need guidance']);
+      } else {
+        cbStage='budget';cbType=text;
+        cbMsg("I can definitely help with that! Let's narrow it down.\n\nWhat's your budget?",['Under ₹50L','₹50L – ₹1Cr','₹1Cr – ₹2Cr','₹2Cr+']);
+      }
+    } else if(cbStage==='budget'){
+      cbBudget=text;cbStage='location';
+      cbMsg("Perfect! That helps me shortlist the best options for you.\n\nWhich area or locality do you prefer in Chennai?",['OMR / Sholinganallur','ECR / Thiruvanmiyur','Anna Nagar / Kilpauk','Adyar / Besant Nagar','Velachery / Pallikaranai','Open to Suggestions']);
+    } else if(cbStage==='location'){
+      cbLoc=text;cbStage='name';
+      cbMsg(`Great choice! ${text} is one of Chennai's most sought-after zones. 📍\n\nLet me connect you with our property advisor who has exclusive listings in this area.\n\nMay I know your name?`);
+    } else if(cbStage==='name'){
+      cbName=text;cbStage='phone';
+      cbMsg(`Wonderful, ${text}! 😊\n\nWhat's the best number for our property advisor to reach you on WhatsApp?`);
+    } else if(cbStage==='phone'){
+      cbPhone=text;cbStage='done';
+      cbMsg(`Thank you ${cbName}! 🙏\n\nYour enquiry summary:\n🏠 Looking for: ${cbType}\n💰 Budget: ${cbBudget}\n📍 Location: ${cbLoc}\n📞 Phone: ${cbPhone}\n\nOur property advisor will WhatsApp you within 1 hour with matching listings. You can also connect directly right now:`);
+      cbShowWA();
+    } else {
+      cbMsg("Our advisors are ready to help! 🏠",['Find Properties','Schedule Site Visit','Call Us']);
+    }
+  },400);
+}
+setTimeout(()=>{if(!cbOpen){document.getElementById('cb-notif').style.display='flex';}},10000);
+</script>
+</body>
+</html>
